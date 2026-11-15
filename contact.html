@@ -391,7 +391,7 @@
                     type="file"
                     name="attachments[]"
                     multiple
-                    style="display: none"
+                    class="d-none"
                   />
                 </div>
                 <div class="col-12">
@@ -402,11 +402,10 @@
                 <div class="col-12">
                   <div class="wrap-input-consulta size12 bo2 bo-rad-10 m-t-3 m-b-30">
                     <textarea
-                      class="bo-rad-10 sizefull txt10 p-l-20 p-t-15"
+                      class="booking-comments bo-rad-10 sizefull txt10 p-l-20 p-t-15"
                       name="comments"
                       placeholder="Tell us more about your project..."
                       rows="4"
-                      style="resize: none; height: 130px"
                       required
                     ></textarea>
                   </div>
@@ -414,12 +413,13 @@
               </div>
 
               <!-- Submit -->
-              <div class="wrap-btn-booking flex-c-m m-t-20" style="margin-top: 60px">
+              <div class="wrap-btn-booking flex-c-m">
                 <button type="submit" class="btn3 flex-c-m size13 txt11 trans-0-4">
                   Send Inquiry
                 </button>
               </div>
             </form>
+            <div id="inquiryStatus" class="inquiry-status" aria-live="polite"></div>
 
             <div class="estimate-guide">
               <div class="content-card">
@@ -695,77 +695,7 @@
     <!--===============================================================================================-->
     <script src="js/main.min.js"></script>
 
-    <!-- Script para el formulario de estimado -->
-    <script>
-      $(document).ready(function() {
-        function showError(message) {
-          alert(message);
-        }
-
-        function validateForm() {
-          var name = $('input[name="name"]').val().trim();
-          var lastname = $('input[name="lastname"]').val().trim();
-          var phone = $('input[name="phone"]').val().trim();
-          var email = $('input[name="email"]').val().trim();
-          var address = $('input[name="address"]').val().trim();
-          var comments = $('textarea[name="comments"]').val().trim();
-
-          if (!name) { showError('Please enter your name'); $('input[name="name"]').focus(); return false; }
-          if (!lastname) { showError('Please enter your last name'); $('input[name="lastname"]').focus(); return false; }
-          if (!phone) { showError('Please enter your phone number'); $('input[name="phone"]').focus(); return false; }
-          if (!email) { showError('Please enter your email'); $('input[name="email"]').focus(); return false; }
-          var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-          if (!emailPattern.test(email)) { showError('Please enter a valid email address'); $('input[name="email"]').focus(); return false; }
-          if (!address) { showError('Please enter the property address'); $('input[name="address"]').focus(); return false; }
-          if (!comments) { showError('Please enter a project description'); $('textarea[name="comments"]').focus(); return false; }
-          return true;
-        }
-
-        $('#attachments').on('change', function() {
-          var files = Array.prototype.slice.call(this.files || []);
-          var status = $('#attachmentsStatus');
-          if (!files.length) { status.text('No files attached').removeClass('has-files'); return; }
-          if (files.length === 1) { status.text('Attached: ' + files[0].name).addClass('has-files'); return; }
-          status.text(files.length + ' files attached').addClass('has-files');
-        });
-
-        $('#inquiryForm').on('submit', function(e) {
-          e.preventDefault();
-          if (window.location.protocol === 'file:') {
-            alert('Please open this page from a local server.');
-            return;
-          }
-          if (!validateForm()) return;
-
-          var formData = new FormData(this);
-          var submitBtn = $(this).find('button[type="submit"]');
-          var originalText = submitBtn.text();
-          submitBtn.prop('disabled', true).text('Sending...');
-
-          $.ajax({
-            url: $('#inquiryForm').attr('action') || 'includes/inquiry-form.php',
-            type: 'POST',
-            data: formData,
-            processData: false,
-            contentType: false,
-            dataType: 'json',
-            success: function(response) {
-              if (response.type === 'success') {
-                alert(response.message);
-                $('#inquiryForm')[0].reset();
-                $('#attachmentsStatus').text('No files attached').removeClass('has-files');
-              } else {
-                alert(response.message);
-              }
-              submitBtn.prop('disabled', false).text(originalText);
-            },
-            error: function() {
-              alert('An error occurred. Please try again later.');
-              submitBtn.prop('disabled', false).text(originalText);
-            }
-          });
-        });
-      });
-    </script>
+    <!-- Estimate form: inline validation, sending and confirmation card (js/inquiry-form.js) -->
+    <script src="js/inquiry-form.min.js" defer></script>
   </body>
 </html>

@@ -401,7 +401,7 @@ footer .txt14 {
 }
 
 /* Estimate request form */
-#consult-your-project .booking-comments {
+.wrap-form-booking .booking-comments {
   height: 130px;
   resize: none;
 }
@@ -422,6 +422,249 @@ footer .txt14 {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+/* ------------------------------------------------------------------
+   Estimate form feedback (js/inquiry-form.js): inline field errors,
+   loading button and the confirmation / error card below the form.
+------------------------------------------------------------------ */
+/* The comments wrapper reuses .size12 (50px tall) while the textarea is
+   130px, so the textarea overflowed it. Let the wrapper grow so its border
+   (and the error state) surrounds the whole textarea like the other fields. */
+.wrap-form-booking .wrap-input-consulta {
+  height: auto;
+}
+
+.wrap-form-booking .wrap-input-consulta textarea {
+  display: block;
+  border: none;
+}
+
+.wrap-form-booking .is-invalid {
+  border-color: #d61c22;
+}
+
+.wrap-form-booking .field-error {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: -16px 0 12px;
+  color: #d61c22;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.wrap-form-booking .wrap-input-consulta + .field-error {
+  margin-top: -23px;
+}
+
+.wrap-form-booking .field-error::before {
+  content: "\f06a"; /* Font Awesome: exclamation-circle */
+  font-family: FontAwesome;
+  font-weight: normal;
+}
+
+.wrap-form-booking .btn3.is-loading {
+  pointer-events: none;
+}
+
+.wrap-form-booking .btn3.is-loading::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  margin-right: 8px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: inquiry-spin 0.7s linear infinite;
+}
+
+.inquiry-status:empty {
+  display: none;
+}
+
+.inquiry-card {
+  --inquiry-accent: #1e9e5a;
+  --inquiry-tint: #e8f6ee;
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  margin-top: 28px;
+  padding: 26px 24px 24px;
+  border: 1px solid #e7e7e7;
+  border-top: 4px solid var(--inquiry-accent);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  text-align: left;
+  animation: inquiry-card-in 0.4s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+.inquiry-card--error {
+  --inquiry-accent: #d61c22;
+  --inquiry-tint: #fdecec;
+}
+
+.inquiry-card__icon {
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--inquiry-tint);
+  color: var(--inquiry-accent);
+}
+
+.inquiry-card__icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.inquiry-card__icon circle {
+  fill: currentColor;
+  stroke: none;
+}
+
+.inquiry-card__check {
+  stroke-dasharray: 30;
+  stroke-dashoffset: 30;
+  animation: inquiry-check 0.45s 0.25s ease-out forwards;
+}
+
+.inquiry-card__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.inquiry-card .inquiry-card__title {
+  margin: 2px 0 6px;
+  padding-right: 32px; /* room for the close button */
+  color: #222;
+  font-family: Poppins, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.inquiry-card .inquiry-card__text {
+  color: #666;
+  font-size: 15px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.inquiry-card__text strong {
+  color: #222;
+  font-weight: 600;
+}
+
+.inquiry-card__text .inquiry-card__nowrap {
+  white-space: nowrap;
+}
+
+.inquiry-card .inquiry-card__footer {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed #e2e2e2;
+  color: #666;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.inquiry-card .inquiry-card__phone {
+  color: #d61c22;
+  font-size: inherit;
+  font-weight: 700;
+  line-height: inherit;
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+  .inquiry-card .inquiry-card__phone:hover {
+    color: #111;
+  }
+}
+
+.inquiry-card__close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: #999;
+  font-size: 22px;
+  line-height: 1;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.inquiry-card__close:hover {
+  background: #f2f2f2;
+  color: #222;
+}
+
+/* Global CSS removes button outlines; show keyboard focus with a ring */
+.inquiry-card__close:focus-visible {
+  box-shadow: 0 0 0 2px #ec1d25;
+}
+
+@keyframes inquiry-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes inquiry-check {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes inquiry-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 575px) {
+  .inquiry-card {
+    gap: 14px;
+    padding: 22px 18px 20px;
+  }
+
+  .inquiry-card__icon {
+    flex-basis: 40px;
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inquiry-card,
+  .inquiry-card__check {
+    animation: none;
+  }
+
+  .inquiry-card__check {
+    stroke-dashoffset: 0;
+  }
 }
 
 /* Email link assembled by js/main.js */

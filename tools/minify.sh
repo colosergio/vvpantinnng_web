@@ -13,7 +13,7 @@ cd "$(dirname "$0")/.."
 
 npx --yes esbuild@0.24.2 \
   css/util.css css/main.css css/seo-content.css \
-  js/main.js js/slick-custom.js js/scripts.js \
+  js/main.js js/slick-custom.js js/scripts.js js/inquiry-form.js \
   --minify --log-level=warning \
   --outbase=. --outdir=. \
   --out-extension:.css=.min.css --out-extension:.js=.min.js

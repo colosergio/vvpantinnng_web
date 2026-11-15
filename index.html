@@ -1045,7 +1045,7 @@
               </div>
 
               <!-- Botón al fondo con más margen -->
-              <div class="wrap-btn-booking flex-c-m m-t-60">
+              <div class="wrap-btn-booking flex-c-m">
                 <button
                   type="submit"
                   class="btn3 flex-c-m size13 txt11 trans-0-4"
@@ -1054,6 +1054,7 @@
                 </button>
               </div>
             </form>
+            <div id="inquiryStatus" class="inquiry-status" aria-live="polite"></div>
           </div>
 
           <div class="col-lg-6 p-b-30 p-t-18 d-flex align-items-stretch">
@@ -1688,133 +1689,7 @@
     <script src="js/main.min.js"></script>
     <script src="js/scripts.min.js"></script>
     
-    <!-- Script para el formulario de consulta -->
-    <script>
-      $(document).ready(function() {
-        // Función para mostrar mensajes de error
-        function showError(message) {
-          alert(message);
-        }
-        
-        // Función para validar el formulario
-        function validateForm() {
-          var name = $('input[name="name"]').val().trim();
-          var lastname = $('input[name="lastname"]').val().trim();
-          var phone = $('input[name="phone"]').val().trim();
-          var email = $('input[name="email"]').val().trim();
-          var address = $('input[name="address"]').val().trim();
-          var comments = $('textarea[name="comments"]').val().trim();
-          
-          if (!name) {
-            showError('Please enter your name');
-            $('input[name="name"]').focus();
-            return false;
-          }
-          
-          if (!lastname) {
-            showError('Please enter your last name');
-            $('input[name="lastname"]').focus();
-            return false;
-          }
-          
-          if (!phone) {
-            showError('Please enter your phone number');
-            $('input[name="phone"]').focus();
-            return false;
-          }
-          
-          if (!email) {
-            showError('Please enter your email');
-            $('input[name="email"]').focus();
-            return false;
-          }
-          
-          // Validar formato de email
-          var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-          if (!emailPattern.test(email)) {
-            showError('Please enter a valid email address');
-            $('input[name="email"]').focus();
-            return false;
-          }
-          
-          if (!address) {
-            showError('Please enter the property address');
-            $('input[name="address"]').focus();
-            return false;
-          }
-          
-          if (!comments) {
-            showError('Please enter a project description');
-            $('textarea[name="comments"]').focus();
-            return false;
-          }
-          
-          return true;
-        }
-
-        $('#attachments').on('change', function() {
-          var files = Array.prototype.slice.call(this.files || []);
-          var status = $('#attachmentsStatus');
-
-          if (!files.length) {
-            status.text('No files attached').removeClass('has-files');
-            return;
-          }
-
-          if (files.length === 1) {
-            status.text('Attached: ' + files[0].name).addClass('has-files');
-            return;
-          }
-
-          status.text(files.length + ' files attached').addClass('has-files');
-        });
-        
-        $('#inquiryForm').on('submit', function(e) {
-          e.preventDefault();
-
-          if (window.location.protocol === 'file:') {
-            alert('Please open this page from the local server: http://127.0.0.1:8000/index.html');
-            return;
-          }
-          
-          // Validar formulario antes de enviar
-          if (!validateForm()) {
-            return;
-          }
-          
-          // Crear FormData para enviar archivos
-          var formData = new FormData(this);
-          
-          // Deshabilitar el botón de envío
-          var submitBtn = $(this).find('button[type="submit"]');
-          var originalText = submitBtn.text();
-          submitBtn.prop('disabled', true).text('Sending...');
-          
-          $.ajax({
-            url: $('#inquiryForm').attr('action') || 'includes/inquiry-form.php',
-            type: 'POST',
-            data: formData,
-            processData: false,
-            contentType: false,
-            dataType: 'json',
-            success: function(response) {
-              if (response.type === 'success') {
-                alert(response.message);
-                $('#inquiryForm')[0].reset();
-                $('#attachmentsStatus').text('No files attached').removeClass('has-files');
-              } else {
-                alert(response.message);
-              }
-              submitBtn.prop('disabled', false).text(originalText);
-            },
-            error: function(xhr, status, error) {
-              console.error('Error details:', xhr.responseText);
-              alert('An error occurred. Please try again later.');
-              submitBtn.prop('disabled', false).text(originalText);
-            }
-          });
-        });
-      });
-    </script>
+    <!-- Estimate form: inline validation, sending and confirmation card (js/inquiry-form.js) -->
+    <script src="js/inquiry-form.min.js" defer></script>
   </body>
 </html>
