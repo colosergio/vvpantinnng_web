@@ -1,3 +1,38 @@
+// SOURCE FILE: pages load js/scripts.min.js. After editing, run `sh tools/minify.sh`.
+
+// Below-the-fold video posters (data-poster) and CSS backgrounds (data-lazy-bg
+// sections get .bg-loaded) are applied shortly before they scroll into view,
+// so they do not compete with the hero image while the page first loads.
+document.addEventListener("DOMContentLoaded", () => {
+  const targets = document.querySelectorAll("video[data-poster], [data-lazy-bg]");
+
+  const reveal = (el) => {
+    if (el.dataset.poster) {
+      el.poster = el.dataset.poster;
+      el.removeAttribute("data-poster");
+    }
+    if (el.hasAttribute("data-lazy-bg")) el.classList.add("bg-loaded");
+  };
+
+  if (!("IntersectionObserver" in window)) {
+    targets.forEach(reveal);
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        reveal(entry.target);
+        observer.unobserve(entry.target);
+      });
+    },
+    { rootMargin: "600px 0px" }
+  );
+
+  targets.forEach((el) => observer.observe(el));
+});
+
 document.addEventListener("DOMContentLoaded", () => {
   const links = document.querySelectorAll(".item-pagination");
   const items = document.querySelectorAll(".promotions-list .blo4");

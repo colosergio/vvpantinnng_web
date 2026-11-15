@@ -1,10 +1,12 @@
+// SOURCE FILE: pages load js/main.min.js. After editing, run `sh tools/minify.sh`.
 
 (function ($) {
     "use strict";
 
     /*[ Load page ]
     ===========================================================*/
-    $(".animsition").animsition({
+    // Plugins below are only loaded on pages that use them.
+    if ($.fn.animsition) $(".animsition").animsition({
         inClass: 'fade-in',
         outClass: 'fade-out',
         inDuration: 0,
@@ -43,14 +45,14 @@
 
     /*[ Select ]
     ===========================================================*/
-    $(".selection-1").select2({
+    if ($.fn.select2) $(".selection-1").select2({
         minimumResultsForSearch: 20,
         dropdownParent: $('#dropDownSelect1')
     });
 
     /*[ Daterangepicker ]
     ===========================================================*/
-    $('.my-calendar').daterangepicker({
+    if ($.fn.daterangepicker) $('.my-calendar').daterangepicker({
         "singleDatePicker": true,
         "showDropdowns": true,
         locale: {
@@ -90,23 +92,33 @@
     });
 
 
-    /*[ Play video 01]
+    /*[ Email links ]
+    The address is assembled at runtime so it never appears as plain text
+    in the HTML source (keeps it away from scrapers).
     ===========================================================*/
-    var srcOld = $('.video-mo-01').children('iframe').attr('src');
-
-    $('[data-target="#modal-video-01"]').on('click',function(){
-        $('.video-mo-01').children('iframe')[0].src += "&autoplay=1";
-
-        setTimeout(function(){
-            $('.video-mo-01').css('opacity','1');
-        },300);      
+    $('.js-email').each(function(){
+        var address = $(this).data('user') + '@' + $(this).data('domain');
+        $(this).attr('href', 'mailto:' + address).text(address);
     });
 
-    $('[data-dismiss="modal"]').on('click',function(){
-        $('.video-mo-01').children('iframe')[0].src = srcOld;
-        $('.video-mo-01').css('opacity','0');
-    });
-    
+    /*[ Lightbox controls ]
+    Lightbox injects <a> controls without href; mark them as buttons so
+    crawlers do not treat them as broken links. Depending on the page,
+    lightbox builds them before or after this file runs, so watch <body>
+    for the moment they are inserted.
+    ===========================================================*/
+    function markLightboxControls() {
+        $('.lb-cancel, .lb-close, .lb-prev, .lb-next').attr('role', 'button');
+        return $('#lightbox').length > 0;
+    }
+
+    if (!markLightboxControls() && window.MutationObserver) {
+        var lightboxObserver = new MutationObserver(function(){
+            if (markLightboxControls()) lightboxObserver.disconnect();
+        });
+        lightboxObserver.observe(document.body, { childList: true });
+    }
+
 
     /*[ Fixed Header ]
     ===========================================================*/

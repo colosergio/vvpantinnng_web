@@ -11,66 +11,37 @@
     <meta property="og:url" content="https://vasquezandservices.com/" />
     <meta property="og:image" content="https://vasquezandservices.com/images/video-posters/home-hero.webp" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="House Painters in St. Petersburg, FL | V&amp;V Painting" />
+    <meta name="twitter:description" content="Interior and exterior painting, cabinet refinishing, staining, and home improvement services in St. Petersburg, FL." />
+    <meta name="twitter:image" content="https://vasquezandservices.com/images/video-posters/home-hero.webp" />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <!--===============================================================================================-->
     <link rel="icon" type="image/png" href="images/icons/favicon-vv-2026.png" />
-    <!--===============================================================================================-->
-    <link
-      rel="stylesheet"
-      type="text/css"
-      href="vendor/bootstrap/css/bootstrap.min.css"
-    />
-    <!--===============================================================================================-->
-    <link
-      rel="stylesheet"
-      type="text/css"
-      href="fonts/font-awesome-4.7.0/css/font-awesome.min.css"
-    />
-    <!--===============================================================================================-->
-    <link
-      rel="stylesheet"
-      type="text/css"
-      href="fonts/themify/themify-icons.css"
-    />
-    <!--===============================================================================================-->
-    <link rel="stylesheet" type="text/css" href="vendor/animate/animate.css" />
-    <!--===============================================================================================-->
-    <link
-      rel="stylesheet"
-      type="text/css"
-      href="vendor/css-hamburgers/hamburgers.min.css"
-    />
-    <!--===============================================================================================-->
-    <link
-      rel="stylesheet"
-      type="text/css"
-      href="vendor/animsition/css/animsition.min.css"
-    />
-    <!--===============================================================================================-->
-    <link
-      rel="stylesheet"
-      type="text/css"
-      href="vendor/select2/select2.min.css"
-    />
-    <!--===============================================================================================-->
-    <link
-      rel="stylesheet"
-      type="text/css"
-      href="vendor/daterangepicker/daterangepicker.css"
-    />
-    <!--===============================================================================================-->
-    <link rel="stylesheet" type="text/css" href="vendor/slick/slick.css" />
-    <!--===============================================================================================-->
-    <link
-      rel="stylesheet"
-      type="text/css"
-      href="vendor/lightbox2/css/lightbox.min.css"
-    />
-    <!--===============================================================================================-->
-    <link rel="stylesheet" type="text/css" href="css/util.css" />
-    <link rel="stylesheet" type="text/css" href="css/main.css" />
-    <link rel="stylesheet" type="text/css" href="css/seo-content.css" />
+    <!-- Hero poster is the Largest Contentful Paint element: fetch it first -->
+    <link rel="preload" as="image" href="images/video-posters/home-hero.webp" fetchpriority="high" />
+    <!-- Google Fonts: non-blocking, text renders with a fallback font until it arrives -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&amp;family=Poppins:wght@300;400;500;700&amp;display=swap" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&amp;family=Poppins:wght@300;400;500;700&amp;display=swap" /></noscript>
+    <!-- Render-critical CSS -->
+    <link rel="stylesheet" type="text/css" href="vendor/bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" type="text/css" href="fonts/font-awesome-4.7.0/css/font-awesome.min.css" />
+    <link rel="stylesheet" type="text/css" href="css/util.min.css" />
+    <link rel="stylesheet" type="text/css" href="css/main.min.css" />
+    <link rel="stylesheet" type="text/css" href="css/seo-content.min.css" />
+    <!-- Non-critical CSS (sidebar icons, scroll animations, sliders, lightbox): loaded without blocking render -->
+    <link rel="stylesheet" type="text/css" href="fonts/themify/themify-icons.css" media="print" onload="this.media='all'" />
+    <link rel="stylesheet" type="text/css" href="vendor/animate/animate.css" media="print" onload="this.media='all'" />
+    <link rel="stylesheet" type="text/css" href="vendor/slick/slick.css" media="print" onload="this.media='all'" />
+    <link rel="stylesheet" type="text/css" href="vendor/lightbox2/css/lightbox.min.css" media="print" onload="this.media='all'" />
+    <noscript>
+      <link rel="stylesheet" type="text/css" href="fonts/themify/themify-icons.css" />
+      <link rel="stylesheet" type="text/css" href="vendor/animate/animate.css" />
+      <link rel="stylesheet" type="text/css" href="vendor/slick/slick.css" />
+      <link rel="stylesheet" type="text/css" href="vendor/lightbox2/css/lightbox.min.css" />
+    </noscript>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -85,12 +56,11 @@
             "logo": "https://vasquezandservices.com/images/icons/logo-vv-2026.webp",
             "image": "https://vasquezandservices.com/images/video-posters/home-hero.webp",
             "telephone": "+1-813-847-7863",
-            "email": "vasquezandvasquez.painting@gmail.com",
             "contactPoint": {
               "@type": "ContactPoint",
               "contactType": "customer service",
               "telephone": "+1-813-847-7863",
-              "email": "vasquezandvasquez.painting@gmail.com"
+              "url": "https://vasquezandservices.com/contact.html"
             },
             "address": {
               "@type": "PostalAddress",
@@ -133,13 +103,50 @@
             "isPartOf": {"@id": "https://vasquezandservices.com/#website"},
             "about": {"@id": "https://vasquezandservices.com/#business"},
             "inLanguage": "en-US"
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://vasquezandservices.com/#faq",
+            "isPartOf": {"@id": "https://vasquezandservices.com/#webpage"},
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Who is Vasquez & Vasquez Painting?",
+                "acceptedAnswer": {"@type": "Answer", "text": "Vasquez & Vasquez Painting is a family-owned painting and home improvement company based in St. Petersburg, Florida, with over 25 years of experience. We take care of every customer like family and focus on detail and quality paint."}
+              },
+              {
+                "@type": "Question",
+                "name": "Do you offer free painting estimates?",
+                "acceptedAnswer": {"@type": "Answer", "text": "Yes, we provide free estimates. Use the estimate form on our website, contact us online, or call (813) 847-7863."}
+              },
+              {
+                "@type": "Question",
+                "name": "What painting services do you offer?",
+                "acceptedAnswer": {"@type": "Answer", "text": "We provide interior and exterior house painting, custom wall finishes, cabinet painting and refinishing, trim, and staining. We also handle drywall repair, power washing, floors, framing, and siding."}
+              },
+              {
+                "@type": "Question",
+                "name": "What areas do you serve?",
+                "acceptedAnswer": {"@type": "Answer", "text": "We are based in St. Petersburg, FL and serve residential and light commercial properties in St. Petersburg and nearby Tampa Bay communities. Contact us to confirm availability for your address."}
+              },
+              {
+                "@type": "Question",
+                "name": "Which paint brands do you use?",
+                "acceptedAnswer": {"@type": "Answer", "text": "We work with suppliers such as Sherwin-Williams, Benjamin Moore, and The Home Depot. The exact product and sheen are chosen for each surface and confirmed in your estimate."}
+              },
+              {
+                "@type": "Question",
+                "name": "What are your business hours?",
+                "acceptedAnswer": {"@type": "Answer", "text": "We are open Monday through Saturday from 7:00 a.m. to 7:00 p.m. and closed on Sunday."}
+              }
+            ]
           }
         ]
       }
     </script>
     <!--===============================================================================================-->
   </head>
-  <body class="animsition">
+  <body>
     <!-- Header -->
     <header>
       <!-- Header desktop -->
@@ -299,13 +306,8 @@
       </div>
     </aside>
 
-    <!-- Slide1 -->
-    <!-- Hero Video -->
-    <!-- Hero Video -->
-    <section
-      class="section-slide"
-      style="position: relative; overflow: hidden; height: 100vh"
-    >
+    <!-- Hero Video (styles in css/seo-content.css, #home-hero) -->
+    <section id="home-hero" class="section-slide">
       <video
         class="bg-video"
         autoplay
@@ -314,52 +316,21 @@
         playsinline
         preload="none"
         poster="images/video-posters/home-hero.webp"
-        style="
-          position: absolute;
-          top: 50%;
-          left: 50%;
-          width: auto;
-          height: 100%;
-          min-width: 100%;
-          transform: translate(-50%, -50%);
-          object-fit: cover;
-          z-index: 0;
-        "
       >
         <source src="videos/clip_39-60-hero-optimized.mp4" media="(min-width: 768px)" type="video/mp4" />
       </video>
 
-      <div
-        class="wrap-content-slide1 sizefull flex-col-c-m p-l-15 p-r-15 p-t-150 p-b-170"
-        style="position: relative; z-index: 1; text-align: center; color: #fff"
-      >
-        <span
-          class="caption1-slide1 txt1 t-center m-b-15"
-          style="display: block; font-size: 60px; opacity: 0.9"
-        >
+      <div class="wrap-content-slide1 sizefull flex-col-c-m p-l-15 p-r-15 p-t-150 p-b-170">
+        <span class="caption1-slide1 txt1 t-center m-b-15">
           Welcome to
         </span>
 
-        <h1
-          class="caption2-slide1 tit1 t-center m-b-37"
-          style="font-size: 48px; font-weight: 700"
-        >
+        <h1 class="caption2-slide1 tit1 t-center m-b-37">
           Vasquez And Vasquez Painting
         </h1>
 
         <div class="wrap-btn-slide1">
-          <a
-            href="#consult-your-project"
-            class="btn1 flex-c-m size1 txt3 trans-0-4"
-            style="
-              background: #ec1d25;
-              color: #fff;
-              padding: 0.6em 1.4em;
-              font-size: 1rem;
-              display: inline-block;
-              white-space: nowrap;
-            "
-          >
+          <a href="#consult-your-project" class="btn1 flex-c-m size1 txt3 trans-0-4">
             Get A Free Estimate
           </a>
         </div>
@@ -374,7 +345,7 @@
             <div class="wrap-text-welcome t-center">
               <span class="tit2 t-center"> Vasquez & Vazquez</span>
 
-              <h3 class="tit3 t-center m-b-35 m-t-5">Painting</h3>
+              <h2 class="tit3 t-center m-b-35 m-t-5">Painting</h2>
 
               <p class="t-center m-b-22 size3 m-l-r-auto">
                 Vasquez and Vasquez Painting its a Family Business. We take
@@ -420,7 +391,7 @@
           playsinline
           preload="none"
           class="video-bg lazy-video"
-          poster="images/video-posters/suppliers.webp"
+          data-poster="images/video-posters/suppliers.webp"
         >
           <source data-src="videos/suppliers-optimized.mp4" type="video/mp4" />
           Your browser does not support the video tag.
@@ -431,9 +402,9 @@
             Professional Painting Services
           </span>
 
-          <h3 class="tit4 t-center p-l-15 p-r-15 p-t-3">
+          <h2 class="tit4 t-center p-l-15 p-r-15 p-t-3">
             Interior-Exterior-Stain & More
-          </h3>
+          </h2>
         </div>
       </div>
 
@@ -443,16 +414,16 @@
             <div class="col-md-4 p-t-30">
               <div class="blo1">
                 <div class="wrap-pic-blo1 bo-rad-10 hov-img-zoom">
-                  <a href="#">
+                  <a href="services.html">
                     <img width="720" height="428" loading="lazy" decoding="async" src="images/expert-painting.webp" alt="Freshly painted home exterior" />
                   </a>
                 </div>
 
                 <div class="wrap-text-blo1 p-t-35">
-                  <a href="#">
-                    <h4 class="txt5 color0-hov trans-0-4 m-b-13">
+                  <a href="services.html">
+                    <h3 class="txt5 color0-hov trans-0-4 m-b-13">
                       Custom Painting
-                    </h4>
+                    </h3>
                   </a>
 
                   <p class="m-b-20">
@@ -474,16 +445,16 @@
             <div class="col-md-4 p-t-30">
               <div class="blo1">
                 <div class="wrap-pic-blo1 bo-rad-10 hov-img-zoom">
-                  <a href="#">
+                  <a href="services.html">
                     <img width="720" height="428" loading="lazy" decoding="async" src="images/custom-wall.webp" alt="Custom decorative wall finish" />
                   </a>
                 </div>
 
                 <div class="wrap-text-blo1 p-t-35">
-                  <a href="#">
-                    <h4 class="txt5 color0-hov trans-0-4 m-b-13">
+                  <a href="services.html">
+                    <h3 class="txt5 color0-hov trans-0-4 m-b-13">
                       Custom Wall Finishes
-                    </h4>
+                    </h3>
                   </a>
 
                   <p class="m-b-20">
@@ -505,16 +476,16 @@
             <div class="col-md-4 p-t-30">
               <div class="blo1">
                 <div class="wrap-pic-blo1 bo-rad-10 hov-img-zoom">
-                  <a href="#">
+                  <a href="services.html">
                     <img width="720" height="428" loading="lazy" decoding="async" src="images/complete-remodel.webp" alt="Completed home improvement project" />
                   </a>
                 </div>
 
                 <div class="wrap-text-blo1 p-t-35">
-                  <a href="#">
-                    <h4 class="txt5 color0-hov trans-0-4 m-b-13">
+                  <a href="services.html">
+                    <h3 class="txt5 color0-hov trans-0-4 m-b-13">
                       Complete Solutions
-                    </h4>
+                    </h3>
                   </a>
 
                   <p class="m-b-20">
@@ -543,7 +514,7 @@
         <div class="title-section-ourmenu t-center m-b-22">
           <!-- <span class="tit2 t-center"> Discover </span> -->
 
-          <h3 class="tit5 t-center m-t-2">we also offer</h3>
+          <h2 class="tit5 t-center m-t-2">we also offer</h2>
         </div>
 
         <div class="row">
@@ -649,12 +620,11 @@
     </section>
 
     <!-- Event -->
-    <section class="section-event">
+    <section class="section-event" data-lazy-bg>
       <div class="wrap-slick2">
         <div class="slick2">
           <div
             class="item-slick2 item1-slick2"
-            style="background-image: url(images/suppliers.jpg)"
           >
             <div class="wrap-content-slide2 p-t-115 p-b-208">
               <div class="container">
@@ -662,7 +632,7 @@
                 <div class="title-event t-center m-b-52">
                   <span class="tit2 p-l-15 p-r-15">Some Of Our </span>
 
-                  <h3 class="tit6 t-center p-l-15 p-r-15 p-t-3">Suppliers</h3>
+                  <h2 class="tit6 t-center p-l-15 p-r-15 p-t-3">Suppliers</h2>
                 </div>
 
                 <!-- Block2 -->
@@ -671,23 +641,19 @@
                   data-appear="zoomIn"
                 >
                   <!-- Pic block2 -->
-                  <a
-                    href="#"
-                    class="wrap-pic-blo2 bg1-blo2"
-                    style="background-image: url(images/williams.jpg)"
-                  >
+                  <div class="wrap-pic-blo2 bg1-blo2">
                     <div class="time-event size10 txt6 effect1">
                       <span class="txt-effect1 flex-c-m t-center">
                         Protective & Marine
                       </span>
                     </div>
-                  </a>
+                  </div>
 
                   <!-- Text block2 -->
                   <div
                     class="wrap-text-blo2 flex-col-c-m p-l-40 p-r-40 p-t-45 p-b-30"
                   >
-                    <h4 class="tit7 t-center m-b-10">Sherwin Williams</h4>
+                    <h3 class="tit7 t-center m-b-10">Sherwin Williams</h3>
 
                     <p class="t-center">
                       A well-stocked crew can’t be beat. Get the paint, supplies
@@ -748,7 +714,6 @@
 
           <div
             class="item-slick2 item2-slick2"
-            style="background-image: url(images/suppliers2.jpg)"
           >
             <div class="wrap-content-slide2 p-t-115 p-b-208">
               <div class="container">
@@ -756,7 +721,7 @@
                 <div class="title-event t-center m-b-52">
                   <span class="tit2 p-l-15 p-r-15"> Some Of Our </span>
 
-                  <h3 class="tit6 t-center p-l-15 p-r-15 p-t-3">Suppliers</h3>
+                  <h2 class="tit6 t-center p-l-15 p-r-15 p-t-3">Suppliers</h2>
                 </div>
 
                 <!-- Block2 -->
@@ -765,23 +730,19 @@
                   data-appear="fadeInDown"
                 >
                   <!-- Pic block2 -->
-                  <a
-                    href="#"
-                    class="wrap-pic-blo2 bg2-blo2"
-                    style="background-image: url(images/bmoore.jpg)"
-                  >
+                  <div class="wrap-pic-blo2 bg2-blo2">
                     <div class="time-event size10 txt6 effect1">
                       <span class="txt-effect1 flex-c-m">
                         To Inspire and Transform
                       </span>
                     </div>
-                  </a>
+                  </div>
 
                   <!-- Text block2 -->
                   <div
                     class="wrap-text-blo2 flex-col-c-m p-l-40 p-r-40 p-t-45 p-b-30"
                   >
-                    <h4 class="tit7 t-center m-b-10">Benjamin Moore</h4>
+                    <h3 class="tit7 t-center m-b-10">Benjamin Moore</h3>
 
                     <p class="t-center">
                       When it comes to premium paints and stains for your home,
@@ -845,7 +806,6 @@
 
           <div
             class="item-slick2 item3-slick2"
-            style="background-image: url(images/hdipo.jpg)"
           >
             <div class="wrap-content-slide2 p-t-115 p-b-208">
               <div class="container">
@@ -853,7 +813,7 @@
                 <div class="title-event t-center m-b-52">
                   <span class="tit2 p-l-15 p-r-15"> Some Of Our </span>
 
-                  <h3 class="tit6 t-center p-l-15 p-r-15 p-t-3">Suppliers</h3>
+                  <h2 class="tit6 t-center p-l-15 p-r-15 p-t-3">Suppliers</h2>
                 </div>
 
                 <!-- Block2 -->
@@ -862,23 +822,19 @@
                   data-appear="rotateInUpLeft"
                 >
                   <!-- Pic block2 -->
-                  <a
-                    href="#"
-                    class="wrap-pic-blo2 bg3-blo2"
-                    style="background-image: url(images/hdepot.jpg)"
-                  >
+                  <div class="wrap-pic-blo2 bg3-blo2">
                     <div class="time-event size10 txt6 effect1">
                       <span class="txt-effect1 flex-c-m">
                         Build From Scratch
                       </span>
                     </div>
-                  </a>
+                  </div>
 
                   <!-- Text block2 -->
                   <div
                     class="wrap-text-blo2 flex-col-c-m p-l-40 p-r-40 p-t-45 p-b-30"
                   >
-                    <h4 class="tit7 t-center m-b-10">The Home Depot</h4>
+                    <h3 class="tit7 t-center m-b-10">The Home Depot</h3>
 
                     <p class="t-center">
                       Home Depot is our premier supplier for all renovation and
@@ -1062,7 +1018,7 @@
                     type="file"
                     name="attachments[]"
                     multiple
-                    style="display: none"
+                    class="d-none"
                   />
                 </div>
 
@@ -1078,11 +1034,10 @@
                     class="wrap-input-consulta size12 bo2 bo-rad-10 m-t-3 m-b-30"
                   >
                     <textarea
-                      class="bo-rad-10 sizefull txt10 p-l-20 p-t-15"
+                      class="booking-comments bo-rad-10 sizefull txt10 p-l-20 p-t-15"
                       name="comments"
                       placeholder="Tell us more about your project..."
                       rows="4"
-                      style="resize: none; height: 130px"
                       required
                     ></textarea>
                   </div>
@@ -1090,10 +1045,7 @@
               </div>
 
               <!-- Botón al fondo con más margen -->
-              <div
-                class="wrap-btn-booking flex-c-m m-t-20"
-                style="margin-top: 60px"
-              >
+              <div class="wrap-btn-booking flex-c-m m-t-60">
                 <button
                   type="submit"
                   class="btn3 flex-c-m size13 txt11 trans-0-4"
@@ -1104,18 +1056,14 @@
             </form>
           </div>
 
-          <div class="col-lg-6 p-b-30 p-t-18" style="display: flex; align-items: stretch;">
-            <div
-              class="wrap-pic-booking bo-rad-10 m-l-r-auto"
-              style="margin-top: 33px; width: 100%; max-width: 470px; min-height: 480px; overflow: hidden; border-radius: 10px; display: flex;"
-            >
+          <div class="col-lg-6 p-b-30 p-t-18 d-flex align-items-stretch">
+            <div class="wrap-pic-booking booking-media bo-rad-10 m-l-r-auto">
               <video
                 muted
                 playsinline
                 controls
                 preload="none"
-                poster="images/video-posters/consult-project.webp"
-                style="width: 100%; height: 100%; object-fit: cover; display: block; flex: 1;"
+                data-poster="images/video-posters/consult-project.webp"
               >
                 <source src="videos/consult-project.mp4" type="video/mp4" />
               </video>
@@ -1170,7 +1118,7 @@
       <div class="title-review t-center m-b-2">
         <span class="tit2 p-l-15 p-r-15"> Customers Say </span>
 
-        <h3 class="tit8 t-center p-l-20 p-r-15 p-t-3">Review</h3>
+        <h2 class="tit8 t-center p-l-20 p-r-15 p-t-3">Review</h2>
       </div>
 
       <!-- - -->
@@ -1325,7 +1273,7 @@
         preload="none"
         class="video-bg"
         id="bgVideo"
-        poster="images/florida.png"
+        data-poster="images/florida.png"
       >
         <source data-src="videos/our_video-web.mp4" type="video/mp4" />
         Your browser does not support the video tag.
@@ -1334,7 +1282,7 @@
       <!-- 🧾 Contenido -->
       <div class="content-video t-center p-t-225 p-b-250">
         <span class="tit2 p-l-15 p-r-15"> Discover </span>
-        <h3 class="tit4 t-center p-l-15 p-r-15 p-t-3">Our Video</h3>
+        <h2 class="tit4 t-center p-l-15 p-r-15 p-t-3">Our Video</h2>
 
         <!-- 🔘 Botón play -->
         <div
@@ -1481,6 +1429,42 @@
       </div>
     </section>
 
+    <!-- Frequently Asked Questions (mirrored in the FAQPage JSON-LD in <head>) -->
+    <section id="faq" class="faq-section p-t-100 p-b-100">
+      <div class="container">
+        <div class="t-center m-b-50">
+          <span class="tit2">Painting Questions</span>
+          <h2 class="seo-section-title">Frequently Asked Questions</h2>
+        </div>
+        <div class="faq-grid">
+          <article class="faq-item">
+            <h3 class="faq-question">Who is Vasquez &amp; Vasquez Painting?</h3>
+            <p class="faq-answer">Vasquez &amp; Vasquez Painting is a family-owned painting and home improvement company based in St. Petersburg, Florida, with over 25 years of experience. We take care of every customer like family and focus on detail and quality paint.</p>
+          </article>
+          <article class="faq-item">
+            <h3 class="faq-question">Do you offer free painting estimates?</h3>
+            <p class="faq-answer">Yes, we provide free estimates. Use the <a href="#consult-your-project">estimate form</a> on this page, <a href="contact.html">contact us online</a>, or call <a href="tel:+18138477863">(813) 847-7863</a>.</p>
+          </article>
+          <article class="faq-item">
+            <h3 class="faq-question">What painting services do you offer?</h3>
+            <p class="faq-answer">We provide interior and exterior house painting, custom wall finishes, cabinet painting and refinishing, trim, and staining. We also handle drywall repair, power washing, floors, framing, and siding. See all of our <a href="services.html">painting and home improvement services</a>.</p>
+          </article>
+          <article class="faq-item">
+            <h3 class="faq-question">What areas do you serve?</h3>
+            <p class="faq-answer">We are based in St. Petersburg, FL and serve residential and light commercial properties in St. Petersburg and nearby Tampa Bay communities. Contact us to confirm availability for your address.</p>
+          </article>
+          <article class="faq-item">
+            <h3 class="faq-question">Which paint brands do you use?</h3>
+            <p class="faq-answer">We work with suppliers such as Sherwin-Williams, Benjamin Moore, and The Home Depot. The exact product and sheen are chosen for each surface and confirmed in your estimate.</p>
+          </article>
+          <article class="faq-item">
+            <h3 class="faq-question">What are your business hours?</h3>
+            <p class="faq-answer">We are open Monday through Saturday from 7:00 a.m. to 7:00 p.m. and closed on Sunday.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- Footer -->
     <footer class="bg1">
       <div class="container p-t-40 p-b-70">
@@ -1511,17 +1495,8 @@
                   class="fa fa-envelope fs-13 dis-inline-block size19"
                   aria-hidden="true"
                 ></i>
-                vasquezandvasquez.painting@gmail.com
+                <a class="js-email" href="contact.html" data-user="vasquezandvasquez.painting" data-domain="gmail.com">Email us</a>
               </li>
-            </ul>
-
-            <!-- - -->
-            <h4 class="txt13 m-b-32"></h4>
-
-            <ul>
-              <li class="txt14"></li>
-
-              <li class="txt14"></li>
             </ul>
           </div>
 
@@ -1696,88 +1671,22 @@
     <!-- Container Selection1 -->
     <div id="dropDownSelect1"></div>
 
-    <!-- Modal Video 01-->
-    <div
-      class="modal fade"
-      id="modal-video-01"
-      tabindex="-1"
-      role="dialog"
-      aria-hidden="true"
-    >
-      <div class="modal-dialog" role="document" data-dismiss="modal">
-        <div
-          class="close-mo-video-01 trans-0-4"
-          data-dismiss="modal"
-          aria-label="Close"
-        >
-          &times;
-        </div>
-
-        <div class="wrap-video-mo-01">
-          <div class="w-full wrap-pic-w op-0-0">
-            <img width="1600" height="900" loading="lazy" decoding="async" src="images/icons/video-16-9.webp" alt="" aria-hidden="true" />
-          </div>
-          <div class="video-mo-01">
-            <iframe
-              src="https://www.youtube.com/embed/nXQ0O5rna_U?rel=0&amp;showinfo=0"
-              allowfullscreen
-            ></iframe>
-          </div>
-        </div>
-      </div>
-    </div>
-
     <!--===============================================================================================-->
     <script
       type="text/javascript"
       src="vendor/jquery/jquery-3.2.1.min.js"
     ></script>
     <!--===============================================================================================-->
-    <script
-      type="text/javascript"
-      src="vendor/animsition/js/animsition.min.js"
-    ></script>
-    <!--===============================================================================================-->
-    <script type="text/javascript" src="vendor/bootstrap/js/popper.js"></script>
-    <script
-      type="text/javascript"
-      src="vendor/bootstrap/js/bootstrap.min.js"
-    ></script>
-    <!--===============================================================================================-->
-    <script type="text/javascript" src="vendor/select2/select2.min.js"></script>
-    <!--===============================================================================================-->
-    <script
-      type="text/javascript"
-      src="vendor/daterangepicker/moment.min.js"
-    ></script>
-    <script
-      type="text/javascript"
-      src="vendor/daterangepicker/daterangepicker.js"
-    ></script>
-    <!--===============================================================================================-->
     <script type="text/javascript" src="vendor/slick/slick.min.js"></script>
-    <script type="text/javascript" src="js/slick-custom.js"></script>
-    <!--===============================================================================================-->
-    <script
-      type="text/javascript"
-      src="vendor/parallax100/parallax100.js"
-    ></script>
-    <script type="text/javascript">
-      $(".parallax100").parallax100();
-    </script>
-    <!--===============================================================================================-->
-    <script
-      type="text/javascript"
-      src="vendor/countdowntime/countdowntime.js"
-    ></script>
+    <script type="text/javascript" src="js/slick-custom.min.js"></script>
     <!--===============================================================================================-->
     <script
       type="text/javascript"
       src="vendor/lightbox2/js/lightbox.min.js"
     ></script>
     <!--===============================================================================================-->
-    <script src="js/main.js"></script>
-    <script src="js/scripts.js"></script>
+    <script src="js/main.min.js"></script>
+    <script src="js/scripts.min.js"></script>
     
     <!-- Script para el formulario de consulta -->
     <script>

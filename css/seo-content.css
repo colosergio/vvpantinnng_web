@@ -1,3 +1,4 @@
+/* SOURCE FILE: pages load css/seo-content.min.css. After editing, run `sh tools/minify.sh`. */
 .local-service-section,
 .faq-section,
 .estimate-guide {
@@ -241,6 +242,15 @@ footer .txt14 {
   margin: 0;
 }
 
+/* Links inside answers: same size as the text and visibly a link
+   (the global `a` rule makes them 15px grey). */
+.faq-answer a {
+  color: #d61c22;
+  font-size: inherit;
+  line-height: inherit;
+  text-decoration: underline;
+}
+
 .estimate-guide ul {
   margin: 18px 0 0;
   padding-left: 22px;
@@ -311,4 +321,112 @@ footer .txt14 {
   .social-icons {
     width: 30px;
   }
+}
+
+/* ------------------------------------------------------------------
+   Home page styles moved out of inline style="" attributes.
+   The #id selectors keep the same priority the inline styles had over
+   the responsive .tit1/.txt1 rules in main.css.
+------------------------------------------------------------------ */
+#home-hero {
+  position: relative;
+  overflow: hidden;
+  height: 100vh;
+}
+
+#home-hero .bg-video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 0;
+  width: auto;
+  height: 100%;
+  min-width: 100%;
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+}
+
+#home-hero .wrap-content-slide1 {
+  position: relative;
+  z-index: 1;
+  color: #fff;
+  text-align: center;
+}
+
+#home-hero .caption1-slide1 {
+  display: block;
+  font-size: 60px;
+  opacity: 0.9;
+}
+
+#home-hero .caption2-slide1 {
+  font-size: 48px;
+  font-weight: 700;
+}
+
+#home-hero .btn1,
+#home-hero .btn1:hover {
+  padding: 0.6em 1.4em;
+  background: #ec1d25;
+  color: #fff;
+  font-size: 1rem;
+  white-space: nowrap;
+}
+
+/* Supplier slider backgrounds. Applied only once js/scripts.js adds
+   .bg-loaded (section near the viewport) so these large images do not
+   compete with the hero image on first load. */
+.bg-loaded .item1-slick2 {
+  background-image: url("../images/suppliers.jpg");
+}
+
+.bg-loaded .item2-slick2 {
+  background-image: url("../images/suppliers2.jpg");
+}
+
+.bg-loaded .item3-slick2 {
+  background-image: url("../images/hdipo.jpg");
+}
+
+.bg-loaded .bg1-blo2 {
+  background-image: url("../images/williams.jpg");
+}
+
+.bg-loaded .bg2-blo2 {
+  background-image: url("../images/bmoore.jpg");
+}
+
+.bg-loaded .bg3-blo2 {
+  background-image: url("../images/hdepot.jpg");
+}
+
+/* Estimate request form */
+#consult-your-project .booking-comments {
+  height: 130px;
+  resize: none;
+}
+
+#consult-your-project .booking-media {
+  display: flex;
+  width: 100%;
+  max-width: 470px;
+  min-height: 480px;
+  margin-top: 33px;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+#consult-your-project .booking-media video {
+  display: block;
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Email link assembled by js/main.js */
+footer .js-email {
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
 }

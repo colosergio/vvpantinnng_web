@@ -1,3 +1,4 @@
+// SOURCE FILE: pages load js/slick-custom.min.js. After editing, run `sh tools/minify.sh`.
 
 
 (function ($) {
