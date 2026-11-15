@@ -373,6 +373,17 @@ footer .txt14 {
   white-space: nowrap;
 }
 
+/* Video header eyebrow ("Professional Painting Services"): on phones it
+   wraps to two lines and sat right on top of the title. Give it its own
+   block, a little more line spacing and room before the title. */
+@media (max-width: 575px) {
+  #featured-services .overlay-content .tit2 {
+    display: block;
+    margin-bottom: 12px;
+    line-height: 1.25;
+  }
+}
+
 /* Supplier slider backgrounds. Applied only once js/scripts.js adds
    .bg-loaded (section near the viewport) so these large images do not
    compete with the hero image on first load. */
