@@ -27,7 +27,7 @@ body {
   align-items: stretch;
 }
 
-.content-intro .col-md-4 {
+.content-intro .row > [class*="col-"] {
   display: flex;
 }
 
@@ -64,6 +64,36 @@ body {
 
 .content-intro .wrap-text-blo1 > .txt4 {
   margin-top: auto;
+}
+
+/* Four service cards: 1 per row on phones, 2 on tablets, 4 from 1200px.
+   Where cards sit side by side and a title can wrap, reserve two title
+   lines so the descriptions start at the same height. */
+@media (min-width: 768px) and (max-width: 991px), (min-width: 1200px) {
+  .content-intro .wrap-text-blo1 h3 {
+    min-height: 2.2em; /* two lines at line-height 1.1 */
+  }
+}
+
+/* 4 columns on wide screens: give the cards more room than the site
+   container (never narrower than before, cards at least 45px from the
+   screen edge, up to 1500px) and taller 4:3 photos so they read as large
+   visual cards.
+   Titles grow from 20px to 22px with the available width; at every size
+   "Kitchen & Bathroom Remodeling" stays on two lines. */
+@media (min-width: 1200px) {
+  #featured-service-cards > .container {
+    max-width: max(1200px, min(1500px, calc(100% - 60px)));
+  }
+
+  .content-intro .wrap-pic-blo1 {
+    aspect-ratio: 4 / 3;
+  }
+
+  .content-intro .wrap-text-blo1 h3 {
+    font-size: clamp(20px, 1.6vw, 22px);
+    letter-spacing: 2px;
+  }
 }
 
 footer .wrap-gallery-footer,
@@ -214,6 +244,7 @@ footer .txt14 {
 }
 
 #faq,
+#kitchen-bathroom-remodeling,
 #additional-services,
 #featured-services,
 #featured-service-cards,
@@ -423,6 +454,35 @@ footer .txt14 {
     letter-spacing: 0.12em;
     word-spacing: 0.12em;
   }
+}
+
+/* "We also offer" label with two levels (Kitchen & Bathroom / Remodeling):
+   same white label as the others, sized to its content. */
+.item-ourmenu .btn2-stacked {
+  flex-direction: column;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  height: auto;
+  min-height: 60px;
+  padding: 10px 24px;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.item-ourmenu .btn2-kicker {
+  display: block;
+  margin-bottom: 4px;
+  color: #777;
+  font-family: Montserrat, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  white-space: nowrap;
+  transition: color 0.4s;
+}
+
+.item-ourmenu .btn2-stacked:hover .btn2-kicker {
+  color: rgba(255, 255, 255, 0.85);
 }
 
 /* Supplier slider backgrounds. Applied only once js/scripts.js adds
