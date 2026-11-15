@@ -384,6 +384,47 @@ footer .txt14 {
   }
 }
 
+/* Big section titles (.tit3/.tit4/.tit5/.tit6/.tit8) are 50px with wide
+   letter-spacing. Below 390px long words such as "HIGHLIGHTS", "EXTERIOR-"
+   or "SUPPLIERS" were wider than the screen and got cut off. There, scale
+   all of them with the screen width (38px at 320px, 47px at 389px) so they
+   stay consistent, with letter/word spacing kept proportional (em).
+   390px and wider keep 50px. Page header titles keep their own sizes
+   (.bg-title-page .tit6 / .video-title-page .tit6 are more specific). */
+@media (max-width: 389px) {
+  .tit3,
+  .tit4,
+  .tit5,
+  .tit6,
+  .tit8 {
+    font-size: 12vw;
+  }
+
+  .tit3 {
+    letter-spacing: 0.12em;
+  }
+
+  .tit4 {
+    letter-spacing: 0.2em;
+    word-spacing: 0.12em;
+  }
+
+  .tit5 {
+    letter-spacing: 0.2em;
+    word-spacing: 0.16em;
+  }
+
+  .tit8 {
+    letter-spacing: 0.22em;
+  }
+
+  /* "Suppliers" only: .tit6 is also used by page header titles */
+  .section-event .tit6 {
+    letter-spacing: 0.12em;
+    word-spacing: 0.12em;
+  }
+}
+
 /* Supplier slider backgrounds. Applied only once js/scripts.js adds
    .bg-loaded (section near the viewport) so these large images do not
    compete with the hero image on first load. */
