@@ -23,8 +23,8 @@
     <!-- Google Fonts: non-blocking, text renders with a fallback font until it arrives -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&amp;family=Poppins:wght@300;400;500;700&amp;family=Courgette&amp;display=swap" media="print" onload="this.media='all'" />
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&amp;family=Poppins:wght@300;400;500;700&amp;family=Courgette&amp;display=swap" /></noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&amp;family=Poppins:wght@300;400;500;700&amp;display=swap" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&amp;family=Poppins:wght@300;400;500;700&amp;display=swap" /></noscript>
     <!-- Render-critical CSS -->
     <link rel="stylesheet" type="text/css" href="vendor/bootstrap/css/bootstrap.min.css" />
     <link rel="stylesheet" type="text/css" href="fonts/font-awesome-4.7.0/css/font-awesome.min.css" />
@@ -477,7 +477,7 @@
               <div class="blo1">
                 <div class="wrap-pic-blo1 bo-rad-10 hov-img-zoom">
                   <a href="services.html#kitchen-bathroom-remodeling">
-                    <img width="720" height="450" loading="lazy" decoding="async" src="images/kitchen-bathroom-remodeling.webp" alt="Remodeled kitchen and bathroom with modern cabinets and tile" />
+                    <img width="1200" height="675" loading="lazy" decoding="async" src="images/kitchen-bathroom-remodeling-card.webp" alt="Remodeled kitchen with wood cabinets next to a remodeled bathroom with a glass shower" />
                   </a>
                 </div>
 
@@ -548,118 +548,77 @@
           <h2 class="tit5 t-center m-t-2">we also offer</h2>
         </div>
 
-        <div class="row">
-          <div class="col-md-8">
-            <div class="row">
-              <div class="col-sm-6">
-                <div
-                  class="item-ourmenu bo-rad-10 hov-img-zoom pos-relative m-t-30"
-                >
-                  <img width="720" height="959" loading="lazy" decoding="async" src="images/gabinets.webp" alt="Painted kitchen cabinets" />
+        <!-- Big tiles first (Cabinets, Kitchen, Bathroom), then the small ones.
+             Layout lives in css/seo-content.css ("We also offer" grid). -->
+        <div class="offer-grid-wrap">
+          <div class="offer-grid">
+            <div class="item-ourmenu offer-tall bo-rad-10 hov-img-zoom pos-relative">
+              <img width="720" height="959" loading="lazy" decoding="async" src="images/gabinets.webp" alt="Painted kitchen cabinets" />
 
-                  <a
-                    href="services.html"
-                    class="btn2 flex-c-m txt5 ab-c-m size4"
-                  >
-                    Cabinets
-                  </a>
-                </div>
-              </div>
-
-              <div class="col-sm-6">
-                <div
-                  class="item-ourmenu bo-rad-10 hov-img-zoom pos-relative m-t-30"
-                >
-                  <img width="720" height="959" loading="lazy" decoding="async" src="images/kitchen-bathroom-remodeling-tile.webp" alt="Remodeled kitchen and bathroom" />
-
-                  <a
-                    href="services.html#kitchen-bathroom-remodeling"
-                    class="btn2 btn2-stacked flex-c-m txt5 ab-c-m"
-                  >
-                    <span class="btn2-kicker">Kitchen &amp; Bathroom</span>
-                    Remodeling
-                  </a>
-                </div>
-              </div>
-
-              <div class="col-sm-6">
-                <div
-                  class="item-ourmenu bo-rad-10 hov-img-zoom pos-relative m-t-30"
-                >
-                  <img width="720" height="450" loading="lazy" decoding="async" src="images/trim-wide.webp" alt="Interior trim and molding" />
-
-                  <a
-                    href="services.html"
-                    class="btn2 flex-c-m txt5 ab-c-m size5"
-                  >
-                    Trim
-                  </a>
-                </div>
-              </div>
-
-              <div class="col-sm-6">
-                <div
-                  class="item-ourmenu bo-rad-10 hov-img-zoom pos-relative m-t-30"
-                >
-                  <img width="720" height="450" loading="lazy" decoding="async" src="images/floor-wide.webp" alt="Installed hardwood flooring" />
-
-                  <a
-                    href="services.html"
-                    class="btn2 flex-c-m txt5 ab-c-m size5"
-                  >
-                    Floors
-                  </a>
-                </div>
-              </div>
+              <a href="services.html" class="btn2 flex-c-m txt5 ab-c-m size4">
+                Cabinets
+              </a>
             </div>
-          </div>
 
-          <div class="col-md-4">
-            <div class="row">
-              <div class="col-12">
-                <div
-                  class="item-ourmenu bo-rad-10 hov-img-zoom pos-relative m-t-30"
-                >
-                  <img width="720" height="450" loading="lazy" decoding="async" src="images/framing.webp" alt="Residential framing work" />
+            <div class="item-ourmenu offer-tall bo-rad-10 hov-img-zoom pos-relative">
+              <img width="720" height="960" loading="lazy" decoding="async" src="images/kitchen-remodeling-tile.webp" alt="Remodeled kitchen with wood cabinets and a stone waterfall island" />
 
-                  <a
-                    href="services.html"
-                    class="btn2 flex-c-m txt5 ab-c-m size7"
-                  >
-                    Framing
-                  </a>
-                </div>
-              </div>
+              <a href="services.html#kitchen-bathroom-remodeling" class="btn2 btn2-stacked flex-c-m txt5 ab-c-m">
+                <span class="btn2-kicker">Remodeling</span>
+                Kitchen
+              </a>
+            </div>
 
-              <div class="col-12">
-                <div
-                  class="item-ourmenu bo-rad-10 hov-img-zoom pos-relative m-t-30"
-                >
-                  <img width="720" height="450" loading="lazy" decoding="async" src="images/drywal.webp" alt="Drywall installation and repair" />
+            <div class="item-ourmenu offer-tall bo-rad-10 hov-img-zoom pos-relative">
+              <img width="720" height="960" loading="lazy" decoding="async" src="images/bathroom-remodeling-tile.webp" alt="Remodeled bathroom with a glass walk-in shower and a floating wood vanity" />
 
-                  <a
-                    href="services.html"
-                    class="btn2 flex-c-m txt5 ab-c-m size8"
-                  >
-                    Drywall
-                  </a>
-                </div>
-              </div>
+              <a href="services.html#kitchen-bathroom-remodeling" class="btn2 btn2-stacked flex-c-m txt5 ab-c-m">
+                <span class="btn2-kicker">Remodeling</span>
+                Bathroom
+              </a>
+            </div>
 
-              <div class="col-12">
-                <div
-                  class="item-ourmenu bo-rad-10 hov-img-zoom pos-relative m-t-30"
-                >
-                  <img width="1500" height="1000" loading="lazy" decoding="async" src="images/siding.webp" alt="Exterior siding installation" />
+            <div class="item-ourmenu bo-rad-10 hov-img-zoom pos-relative">
+              <img width="720" height="450" loading="lazy" decoding="async" src="images/trim-wide.webp" alt="Interior trim and molding" />
 
-                  <a
-                    href="services.html"
-                    class="btn2 flex-c-m txt5 ab-c-m size9"
-                  >
-                    Siding
-                  </a>
-                </div>
-              </div>
+              <a href="services.html" class="btn2 flex-c-m txt5 ab-c-m size5">
+                Trim
+              </a>
+            </div>
+
+            <div class="item-ourmenu bo-rad-10 hov-img-zoom pos-relative">
+              <img width="720" height="450" loading="lazy" decoding="async" src="images/framing.webp" alt="Residential framing work" />
+
+              <a href="services.html" class="btn2 flex-c-m txt5 ab-c-m size7">
+                Framing
+              </a>
+            </div>
+
+            <div class="item-ourmenu bo-rad-10 hov-img-zoom pos-relative">
+              <img width="720" height="450" loading="lazy" decoding="async" src="images/drywal.webp" alt="Drywall installation and repair" />
+
+              <a href="services.html" class="btn2 flex-c-m txt5 ab-c-m size8">
+                Drywall
+              </a>
+            </div>
+
+            <div class="item-ourmenu offer-wide bo-rad-10 hov-img-zoom pos-relative">
+              <picture>
+                <source media="(max-width: 575px)" srcset="images/floor-wide.webp" width="720" height="450" />
+                <img width="1500" height="450" loading="lazy" decoding="async" src="images/floor-long.webp" alt="Installed hardwood flooring" />
+              </picture>
+
+              <a href="services.html" class="btn2 flex-c-m txt5 ab-c-m size5">
+                Floors
+              </a>
+            </div>
+
+            <div class="item-ourmenu bo-rad-10 hov-img-zoom pos-relative">
+              <img width="1500" height="1000" loading="lazy" decoding="async" src="images/siding.webp" alt="Exterior siding installation" />
+
+              <a href="services.html" class="btn2 flex-c-m txt5 ab-c-m size9">
+                Siding
+              </a>
             </div>
           </div>
         </div>

@@ -22,6 +22,70 @@ body {
   height: auto;
 }
 
+/* "We also offer" grid. Every tile size comes from the column width, so
+   rows always line up and nothing sticks out:
+   - small tile: 1 column x 1 row, row height = column width / 1.6 (16:10)
+   - tall tile (.offer-tall): 2 rows plus the gap, about 3:4
+   - long tile (.offer-wide, Floors): 2 columns x 1 row
+   3 columns from 768px: the three tall tiles on top, then Trim, Framing,
+   Drywall, then Floors (long) and Siding. 2 columns from 576px (Siding
+   fills the gap next to Drywall), 1 column on phones.
+   Photos fill their tile (object-fit: cover). */
+.offer-grid-wrap {
+  container-type: inline-size;
+  margin-top: 30px;
+}
+
+.offer-grid {
+  --offer-cols: 3;
+  --offer-gap: 30px;
+  display: grid;
+  grid-template-columns: repeat(var(--offer-cols), minmax(0, 1fr));
+  grid-auto-rows: 220px; /* browsers without container units */
+  grid-auto-rows: calc((100cqw - (var(--offer-cols) - 1) * var(--offer-gap)) / var(--offer-cols) / 1.6);
+  grid-auto-flow: row dense;
+  gap: var(--offer-gap);
+}
+
+.offer-grid .offer-tall {
+  grid-row: span 2;
+}
+
+.offer-grid .offer-wide {
+  grid-column: span 2;
+}
+
+.section-ourmenu .offer-grid .item-ourmenu {
+  height: 100%;
+  margin: 0;
+}
+
+.offer-grid picture {
+  display: block;
+  height: 100%;
+}
+
+.section-ourmenu .offer-grid .item-ourmenu img {
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 767px) {
+  .offer-grid {
+    --offer-cols: 2;
+  }
+}
+
+@media (max-width: 575px) {
+  .offer-grid {
+    --offer-cols: 1;
+  }
+
+  .offer-grid .offer-wide {
+    grid-column: auto;
+  }
+}
+
 /* Consistent service cards regardless of legacy width/height attributes. */
 .content-intro .row {
   align-items: stretch;
@@ -386,7 +450,8 @@ footer .txt14 {
 
 #home-hero .caption1-slide1 {
   display: block;
-  font-size: 60px;
+  font-size: clamp(28px, 4vw, 40px);
+  letter-spacing: 2px;
   opacity: 0.9;
 }
 

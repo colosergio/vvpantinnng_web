@@ -2965,9 +2965,10 @@ TEXT TEXT TEXT TEXT TEXT TEXT TEXT TEXT TEXT TEXT TEXT TEXT
 }
 
 .tit2 {
-	font-family: Courgette;
-	font-size: 30px;
-	line-height: 1.2;
+	font-family: Poppins;
+	font-weight: 500;
+	font-size: 26px;
+	line-height: 1.3;
 	color: #d61c22;
 }
 
@@ -3058,7 +3059,8 @@ TEXT TEXT TEXT TEXT TEXT TEXT TEXT TEXT TEXT TEXT TEXT TEXT
 -----------------------------------------------------------
 */
 .txt1 {
-	font-family: Courgette;
+	font-family: Poppins;
+	font-weight: 300;
 	font-size: 60px;
 	line-height: 1.1;
 	color: white;
